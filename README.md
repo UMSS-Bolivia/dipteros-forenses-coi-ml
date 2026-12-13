@@ -1,13 +1,20 @@
-# Monografia - Diplomado en Estadistica Aplicada (UMSS)
+# Monografía - Diplomado en Estadística Aplicada (UMSS)
 Autora: Sandy Valeria Gonzales Vargas
 
-- `datos/fuente/original/`: datos tal como se obtuvieron (BOLD, GenBank, MD5).
-- `datos/fuente/estructurado/`: tablas limpias y diccionario de datos.
-- `codigo/`: scripts de Python (Anexo 2).
+Desarrollo y evaluación de un pipeline de machine learning con COI para identificar géneros de dípteros forenses en Bolivia.
 
-Consultas a GenBank y BOLD: 14 de octubre de 2026.
-No se incluyen los genomas completos (3,9 GB): accesiones y MD5 en `procedencia_genomas.csv` y `md5_*.txt`.
-Los datos provienen de NCBI, GigaDB, Ensembl y BOLD; cada uno debe citarse a su fuente original.
+## Estructura del repositorio
+
+- `codigo/`: scripts de Python y de consola de los cuatro objetivos (Anexos 1 a 5).
+- `datos/fuente/`: datos tal como se obtuvieron (BOLD y GenBank, con sumas MD5) y tablas estructuradas con el diccionario de datos.
+- `datos/procesados/`: tabla final de modelado (`bold_coi_modelado_final.csv.gz`) y sus metadatos, matrices de k-meros con k = 3 y 4 (`kmers_k3_k4.npz`) y embeddings de DNABERT-2 y Nucleotide Transformer (`embeddings_*.npz`, con su archivo `_info.json`).
+- `pentaho/`: transformaciones de Pentaho Data Integration del Objetivo 2 (`01_limpieza_bold.ktr`, `02_criterio_inclusion.ktr`, `03_filtrar_incluidos.ktr`), con sus carpetas `entrada/` y `salida/`.
+- `resultados_objetivo2/`: tablas de salida del pipeline ETL y sus verificaciones.
+- `resultados_objetivo3/`: predicciones, hiperparámetros, métricas por género y registros de ejecución de los modelos.
+- `resultados_objetivo4/`: comparación con BLAST, estratos de identidad, comparaciones pareadas, tablas del Anexo 5, dashboard interactivo (`dashboard_objetivo4.html`) y plan de análisis (`plan_analisis.md`).
+- `figuras/` y `figuras_marco_teorico/`: figuras de los capítulos 4 y 2.
+- `salida_brecha.txt`: tabla de brecha de información de los taxones bolivianos (genomas y secuencias COI disponibles en NCBI y BOLD).
+- `requirements.txt` y `requirements_modelo_adn.txt`: dependencias de Python del proyecto y de los modelos de ADN.
 
 ## Notas de reproducibilidad
 
